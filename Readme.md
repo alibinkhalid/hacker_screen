@@ -12,7 +12,7 @@ No libraries. No build tools. No installation. Works offline.
 
 ### ✅ What it is
 - A **front‑end visual simulation** of a fast‑typing terminal.
-- A **single `index.html` file** containing all HTML, CSS, and JavaScript.
+- A **single `Hacker Coding Screen.html` file** containing all HTML, CSS, and JavaScript.
 - A **keyboard‑driven experience**: press keys → code appears.
 - Safe to run locally or share.
 
@@ -23,6 +23,37 @@ No libraries. No build tools. No installation. Works offline.
 - Not executing commands
 
 All on‑screen code is **decorative pseudo‑code** only.
+
+---
+
+## How to Use It
+
+### 1. Open the file
+1. Save the project as `Hacker Coding Screen.html`. (or whatever name you want to give it)
+2. Open the file in **any modern web browser** (Chrome, Edge, Firefox, Safari).
+3. No internet connection is required.
+
+### 2. Start typing
+- Click anywhere on the screen if needed.
+- **Press any key** on your keyboard.
+- Faux code will begin streaming onto the screen immediately.
+
+You do **not** need to type real commands — random keys work.
+
+### 3. Keyboard shortcuts
+
+| Shortcut | What it does |
+|--------|--------------|
+| **Any key** | Outputs faux code |
+| **ESC** | Clear the screen and restart |
+| **ALT × 3 (quickly)** | Show `ACCESS GRANTED` overlay |
+| **CAPS LOCK × 3 (quickly)** | Show `ACCESS DENIED` overlay |
+
+> Tip: Press the modifier keys three times within about half a second.
+
+### 4. Reset and repeat
+- Press **ESC** at any time to clear the terminal.
+- Start typing again for a fresh run.
 
 ---
 
@@ -62,23 +93,10 @@ Nothing is parsed, executed, or sent anywhere.
 
 ---
 
-## Keyboard Shortcuts
+## Configuration (Edit in `Hacker Coding Screen.html`)
 
-| Key / Combination | Action |
-|------------------|--------|
-| **Any key** | Outputs faux code |
-| **ESC** | Clear screen and restart |
-| **ALT × 3** | Show `ACCESS GRANTED` overlay |
-| **CAPS LOCK × 3** | Show `ACCESS DENIED` overlay |
-
-> Tip: Press the modifier keys quickly (within ~0.6s) to trigger overlays.
-
----
-
-## Configuration (Edit in `index.html`)
-
-Inside the `<script>` section you’ll find simple configuration variables:
+Inside the `<script>` section:
 
 ```js
-const CHARS_PER_KEY = 3;     // Speed: higher = faster output
-const OVERLAY_TIMEOUT = 1500; // Overlay duration in milliseconds
+const CHARS_PER_KEY = 3;        // Increase for faster output
+const OVERLAY_TIMEOUT = 1500;  // Overlay duration in milliseconds
