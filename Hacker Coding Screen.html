@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hacker Typer – Simulation</title>
+
+  <!--
+    Hacker Typer Simulation
+    -----------------------
+    • Single-file HTML (no libraries, offline-ready)
+    • Visual simulation only – NOT real hacking
+    • Keyboard-driven faux coding terminal
+
+    Safe for demos, portfolios, presentations.
+  -->
+
+  <style>
+    /* ===============================
+       BASE TERMINAL STYLES
+       =============================== */
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #1a1a1a;
+      color: #00ff41;
+      font-family: Consolas, "Courier New", monospace;
+      overflow: hidden;
+    }
+
+    body.theme-green { color: #00ff41; }
+    body.theme-white { color: #eeeeee; background: #000; }
+    body.theme-amber { color: #ffbf00; background: #000; }
+
+    /* ===============================
+       TERMINAL CONTAINER
+       =============================== */
+
+    #terminal {
+      box-sizing: border-box;
+      padding: 1rem;
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      scroll-behavior: smooth;
+      text-shadow: 0 0 5px rgba(0,255,65,0.4);
+      outline: none;
+    }
+
+    /* Blinking cursor */
+    #terminal::after {
+      content: "█";
+      margin-left: 2px;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* ===============================
+       OVERLAY (ACCESS GRANTED / DENIED)
+       =============================== */
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    #overlay.show {
+      display: flex;
+    }
+
+    #overlayText {
+      font-size: 2rem;
+      padding: 1rem 2rem;
+      border: 2px solid currentColor;
+    }
+
+    /* ===============================
+       ACCESSIBILITY
+       =============================== */
+
+    @media (prefers-reduced-motion: reduce) {
+      #terminal::after { animation: none; }
+      #terminal { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="theme-green">
+  <!--
+    Theme options:
+    • theme-green (default)
+    • theme-white
+    • theme-amber
+  -->
+
+  <pre id="terminal"
+       contenteditable="true"
+       spellcheck="false"
+       aria-label="Faux coding terminal simulation"></pre>
+
+  <div id="overlay">
+    <div id="overlayText"></div>
+  </div>
+
+  <script>
+    /* ===============================
+       CONFIGURATION
+       =============================== */
+
+    const CHARS_PER_KEY = 3;      // Increase for faster output
+    const OVERLAY_TIMEOUT = 1500; // ms
+
+    /* Decorative pseudo-code only */
+    const CODE_TEXT = `
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int globalState = 42;
+bool ready = false;
+
+struct Node {
+  int id;
+  Node* next;
+};
+
+int compute(int a, int b) {
+  return (a < b) ? b - a : a + b;
+}
+
+int main() {
+  std::vector<int> data = {5,2,9,1,6};
+  std::sort(data.begin(), data.end());
+  for(int v : data) {
+    std::cout << v << std::endl;
+  }
+  return 0;
+}
+
+// ---- system log ----
+[ OK ] modules initialised
+[ OK ] network ready
+[WARN] debug mode enabled
+[INFO] processing stream
+[INFO] execution complete
+`;
+
+    /* ===============================
+       STATE
+       =============================== */
+
+    const terminal = document.getElementById("terminal");
+    const overlay = document.getElementById("overlay");
+    const overlayText = document.getElementById("overlayText");
+
+    let index = 0;
+    let altCount = 0;
+    let capsCount = 0;
+    let altTimer, capsTimer;
+
+    /* ===============================
+       HELPERS
+       =============================== */
+
+    function showOverlay(text, colour) {
+      overlayText.textContent = text;
+      overlayText.style.color = colour;
+      overlay.classList.add("show");
+      setTimeout(() => overlay.classList.remove("show"), OVERLAY_TIMEOUT);
+    }
+
+    function writeCode() {
+      if (index >= CODE_TEXT.length) index = 0;
+      terminal.textContent += CODE_TEXT.slice(index, index + CHARS_PER_KEY);
+      index += CHARS_PER_KEY;
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    /* ===============================
+       KEYBOARD HANDLING
+       =============================== */
+
+    document.addEventListener("keydown", e => {
+
+      if (overlay.classList.contains("show")) {
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key === "Escape") {
+        terminal.textContent = "";
+        index = 0;
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key === "Alt") {
+        altCount++;
+        clearTimeout(altTimer);
+        altTimer = setTimeout(() => altCount = 0, 600);
+        if (altCount === 3) showOverlay("ACCESS GRANTED", "#00ff41");
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key === "CapsLock") {
+        capsCount++;
+        clearTimeout(capsTimer);
+        capsTimer = setTimeout(() => capsCount = 0, 600);
+        if (capsCount === 3) showOverlay("ACCESS DENIED", "#ff4444");
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key.length === 1 || e.key === "Enter" || e.key === "Tab") {
+        writeCode();
+        e.preventDefault();
+      }
+    });
+
+    terminal.focus();
+  </script>
+</body>
+</html>
